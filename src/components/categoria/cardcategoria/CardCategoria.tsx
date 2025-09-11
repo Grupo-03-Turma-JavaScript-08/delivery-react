@@ -20,7 +20,7 @@ const categorias: Categoria[] = [
 function CardCategoria() {
     return (
         <div className="w-full">
-            <h2 className="dm-sans text-center text-2xl text-center pt-3 text-gray-700 font-extralight mb-4"style={{ color: '#fa7143ff' }}>
+            <h2 className="dm-sans text-center text-2xl text-center pt-5 text-gray-700 font-extralight mb-4"style={{ color: '#fa7143ff' }}>
                 Categorias
             </h2>
 
@@ -30,7 +30,7 @@ function CardCategoria() {
                         key={cat.id}
                         className="flex flex-col items-center bg-white p-4 w-50 rounded-xl shadow-sm cursor-pointer hover:scale-105 transition-transform"
                     >
-                        <div className="w-20 h-20 flex items-center justify-center bg-yellow-100 rounded-full shadow-md">
+                        <div className="w-20 h-20 flex items-center justify-center rounded-full shadow-md" style={{ background: '#FFDB64' }}>
                             {cat.icone}
                         </div>
 

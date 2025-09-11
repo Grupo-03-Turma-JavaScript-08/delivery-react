@@ -2,10 +2,20 @@ import { FaSearch } from "react-icons/fa";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import CardCategoria from "../components/categoria/cardcategoria/CardCategoria";
+import { useState } from "react";
+import ModalCadastrarProduto from "../components/modal/modalproduto/ModalProduto";
+import ModalCadastrarCategoria from "../components/modal/modalcategoria/ModalCategoria";
 
 function Home() {
+    const [showModal, setShowModal] = useState(false);
+    const [isModalCategoriaOpen, setModalCategoriaOpen] = useState(false);
+
+
     return (
         <>
+        {/* Modal */}
+      <ModalCadastrarProduto isOpen={showModal} onClose={() => setShowModal(false)} />
+    <ModalCadastrarCategoria isOpen={isModalCategoriaOpen} onClose={() => setModalCategoriaOpen(false)} />
         <div className="ml-32 p-6"> {/* margem para a navbar */}
 
             {/* Container centralizado */}
@@ -80,10 +90,10 @@ function Home() {
                 </div>
                 {/* Botões abaixo do card de categoria */}
                 <div className="flex justify-center gap-4 mt-6">
-                <button className="bg-[#fa7143] text-white px-6 py-2 rounded-md hover:bg-[#e45e33] transition transition-transform transform hover:scale-105">
+                <button onClick={() => setShowModal(true)} className="bg-[#fa7143] text-white px-6 py-2 rounded-md hover:bg-[#e45e33] transition transition-transform transform hover:scale-105 cursor-pointer" >
                     Cadastrar produto
                 </button>
-                <button className="border border-[#fa7143] text-[#fa7143] px-6 py-2 rounded-md hover:bg-[#fa7143] hover:text-white transition transition-transform transform hover:scale-105">
+                <button onClick={() => setModalCategoriaOpen(true)} className="border border-[#fa7143] text-[#fa7143] px-6 py-2 rounded-md hover:bg-[#fa7143] hover:text-white transition transition-transform transform hover:scale-105 cursor-pointer">
                     Cadastrar categoria
                 </button>
                 </div>

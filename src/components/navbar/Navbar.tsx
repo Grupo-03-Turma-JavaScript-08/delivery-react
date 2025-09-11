@@ -36,17 +36,17 @@ const Navbar = () => {
                     <span>Produtos</span>
                 </Link>
 
-                <Link to="produtossaudaveis" className="flex flex-col items-center text-black text-xs">
+                <Link to="/produtossaudaveis" className="flex flex-col items-center text-black text-xs">
                     <GiFruitBowl size={24} />
                     <span>Saudáveis</span>
                 </Link>
 
-                <Link to="categorias" className="flex flex-col items-center text-black text-xs">
+                <Link to="/categorias" className="flex flex-col items-center text-black text-xs">
                     <FaShoppingBag size={24} />
                     <span>Categorias</span>
                 </Link>
 
-                <Link to="favoritos" className="flex flex-col items-center text-black text-xs">
+                <Link to="/favoritos" className="flex flex-col items-center text-black text-xs">
                     <FaHeart size={24} />
                     <span>Favoritos</span>
                 </Link>
