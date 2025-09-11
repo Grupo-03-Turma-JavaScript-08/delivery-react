@@ -4,3 +4,8 @@ body {
   padding: 0;
   box-sizing: border-box;
 }
+
+/* App.css */
+.dm-sans {
+  font-family: 'DM Sans', sans-serif;
+}

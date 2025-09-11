@@ -1,6 +1,7 @@
 import { FaSearch } from "react-icons/fa";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import CardCategoria from "../components/categoria/cardcategoria/CardCategoria";
 
 function Home() {
     return (
@@ -44,7 +45,7 @@ function Home() {
 
                             {/* Camada escura transparente com texto */}
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                <h2 className="text-white text-2xl font-semibold text-center px-4">
+                                <h2 className="text-2xl font-semibold text-center px-4" style={{ color: '#fa7143ff' }}>
                                     Produtos saudáveis com mais de 30% de desconto na próxima semana!
                                 </h2>
                             </div>
@@ -57,7 +58,7 @@ function Home() {
                             />
                             {/* Camada escura transparente com texto */}
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                <h2 className="text-white text-2xl font-semibold text-center px-4">
+                                <h2 className="text-2xl font-semibold text-center px-4" style={{ color: '#fa7143ff' }}>
                                     Oferta imperdível de hambúrgueres artesanais!
                                 </h2>
                             </div>
@@ -70,18 +71,26 @@ function Home() {
                             />
                             {/* Camada escura transparente com texto */}
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                <h2 className="text-white text-2xl font-semibold text-center px-4">
+                                <h2 className="text-2xl font-semibold text-center px-4" style={{ color: '#fa7143ff' }}>
                                     Descontos quentinhos saindo do forno!
                                 </h2>
                             </div>
                         </div>
                     </Carousel>
                 </div>
+                {/* Botões abaixo do card de categoria */}
+                <div className="flex justify-center gap-4 mt-6">
+                <button className="bg-[#fa7143] text-white px-6 py-2 rounded-md hover:bg-[#e45e33] transition transition-transform transform hover:scale-105">
+                    Cadastrar produto
+                </button>
+                <button className="border border-[#fa7143] text-[#fa7143] px-6 py-2 rounded-md hover:bg-[#fa7143] hover:text-white transition transition-transform transform hover:scale-105">
+                    Cadastrar categoria
+                </button>
+                </div>
 
             </div>
+            <CardCategoria/>
         </div>
-        {/* Dayse */}
-        {/* <CardCategoria/> */}
         </>
     );
 }
