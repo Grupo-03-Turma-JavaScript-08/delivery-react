@@ -19,6 +19,7 @@ function CardCategoria({ categorias, recarregar }: Props) {
     const [categoriaSelecionada, setCategoriaSelecionada] = useState<number | null>(null);
 
     return (
+
         <div className="w-full">
             <h2
                 className="dm-sans text-center text-2xl pt-5 text-gray-700 font-extralight mb-4"
@@ -59,7 +60,8 @@ function CardCategoria({ categorias, recarregar }: Props) {
                                     setCategoriaSelecionada(cat.id);
                                     setAbrirDeletar(true);
                                 }}
-                                className="px-3 py-1 rounded-lg bg-red-500 text-white text-sm font-semibold hover:bg-red-600"
+                                className="flex-1 px-3 py-2 rounded-xl bg-amber-800 text-white font-semibold text-sm hover:bg-amber-900 transition shadow"
+
                             >
                                 Deletar
                             </button>
@@ -67,6 +69,7 @@ function CardCategoria({ categorias, recarregar }: Props) {
                     </div>
                 ))}
             </div>
+            <hr className="my-8 border-t-1 border-gray-300 w-3/4 mx-auto" />
 
             <ModalAtualizarCategoria
                 isOpen={abrirEditar}

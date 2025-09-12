@@ -50,7 +50,6 @@ function Home() {
         carregarCategorias();
     }, []);
 
-    // ✅ filtro aplicado localmente
     const produtosFiltrados = produtos.filter(
         (p) =>
             p.nome.toLowerCase().includes(pesquisa.toLowerCase()) ||
