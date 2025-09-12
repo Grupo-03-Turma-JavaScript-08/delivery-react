@@ -7,4 +7,9 @@ export default defineConfig({
   plugins: [react(),
   tailwindcss()
   ],
+    server: {
+        proxy:{
+            target: 'http://localhost:4000',
+        }
+    }
 })

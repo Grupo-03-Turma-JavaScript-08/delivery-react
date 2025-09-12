@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import logo from '../../assets/img/logo.png' // ajuste o nome do arquivo se for diferente
+import logo from '../../assets/img/logo.png'
 
 import {
     FaHome,
@@ -10,12 +10,11 @@ import {
     FaTwitter,
     FaInstagram,
 } from 'react-icons/fa';
-import { GiFruitBowl } from 'react-icons/gi'; // ícone para produtos saudáveis
+import { GiFruitBowl } from 'react-icons/gi';
 
 const Navbar = () => {
     return (
-        <aside className="fixed top-0 left-0 h-full w-32 bg-[#FFDB64] flex flex-col justify-between items-center py-6">
-            {/* Logo */}
+        <aside className="fixed top-0 left-0 h-full w-32 bg-[#FFDB64] flex flex-col justify-between items-center py-10">
             <Link to="/" className="flex flex-col items-center">
                 <img
                     src={logo}
@@ -24,7 +23,6 @@ const Navbar = () => {
                 />
             </Link>
 
-            {/* Navigation Links */}
             <nav className="flex flex-col gap-6 mt-10">
                 <Link to="/" className="flex flex-col items-center text-black text-xs hover:text-gray-800">
                     <FaHome size={24} />
@@ -52,7 +50,6 @@ const Navbar = () => {
                 </Link>
             </nav>
 
-            {/* Footer */}
             <footer className="flex flex-col items-center gap-2">
                 <div className="flex flex-row items-center gap-4">
                     <FaFacebookF size={18} className="text-black" />
