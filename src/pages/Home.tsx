@@ -5,6 +5,7 @@ import CardCategoria from "../components/categoria/cardcategoria/CardCategoria";
 import { useState } from "react";
 import ModalCadastrarProduto from "../components/modal/modalproduto/ModalProduto";
 import ModalCadastrarCategoria from "../components/modal/modalcategoria/ModalCategoria";
+import CardProduto from "../components/produto/cardproduto/CardProduto";
 
 function Home() {
     const [showModal, setShowModal] = useState(false);
@@ -100,6 +101,8 @@ function Home() {
 
             </div>
             <CardCategoria/>
+
+            <CardProduto/>
         </div>
         </>
     );
