@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react";
-import { useCarrinho } from "./useCarrinho";
 
 export function useFavorites() {
-    const { adicionarAoCarrinho } = useCarrinho();
-
     const [favorites, setFavorites] = useState<number[]>(() => {
         const stored = localStorage.getItem("favorites");
         return stored ? JSON.parse(stored) : [];
@@ -23,5 +20,5 @@ export function useFavorites() {
         return favorites.includes(id);
     }
 
-    return { favorites, toggleFavorite, isFavorite, adicionarAoCarrinho };
+    return { favorites, toggleFavorite, isFavorite };
 }
