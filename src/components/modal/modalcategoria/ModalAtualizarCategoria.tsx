@@ -11,12 +11,15 @@ type Props = {
 };
 
 const ModalAtualizarCategoria: React.FC<Props> = ({ isOpen, onClose, categoriaId, recarregar }) => {
-    const [descricao, setDescricao] = useState("");
+    const [categoria, setCategoria] = useState({
+        descricao: "",
+        imagem: "",
+    });
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         if (categoriaId && isOpen) {
-            buscarCategoriaId(categoriaId).then((data) => setDescricao(data.descricao));
+            buscarCategoriaId(categoriaId).then((data) => setCategoria(data));
         }
     }, [categoriaId, isOpen]);
 
@@ -26,8 +29,7 @@ const ModalAtualizarCategoria: React.FC<Props> = ({ isOpen, onClose, categoriaId
         e.preventDefault();
         setIsLoading(true);
         try {
-            // @ts-ignore
-            await atualizarCategoria({ id: categoriaId, descricao });
+            await atualizarCategoria({ id: categoriaId, ...categoria });
             ToastAlerta("Categoria atualizada com sucesso!", "sucesso");
             await recarregar();
             onClose();
@@ -62,12 +64,33 @@ const ModalAtualizarCategoria: React.FC<Props> = ({ isOpen, onClose, categoriaId
                 <form onSubmit={salvarAlteracoes} className="space-y-4">
                     <input
                         type="text"
-                        value={descricao}
-                        onChange={(e) => setDescricao(e.target.value)}
+                        value={categoria.descricao}
+                        onChange={(e) => setCategoria({...categoria, descricao: e.target.value})}
                         placeholder="Nome da categoria"
                         className="w-full p-3 rounded-2xl border border-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
                         required
                     />
+
+                    <label className="block mb-2 font-medium text-gray-700">
+                        Foto (URL):
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="https://exemplo.com/imagem.jpg"
+                        value={categoria.imagem || ""}
+                        onChange={(e) => setCategoria({ ...categoria, imagem: e.target.value })}
+                        className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fa7143] focus:outline-none"
+                    />
+
+                    {categoria.imagem && (
+                        <div className="mt-4">
+                            <img
+                                src={categoria.imagem}
+                                alt="Preview"
+                                className="h-32 w-auto object-cover rounded-md border"
+                            />
+                        </div>
+                    )}
 
                     <div className="flex justify-center">
                         <button
