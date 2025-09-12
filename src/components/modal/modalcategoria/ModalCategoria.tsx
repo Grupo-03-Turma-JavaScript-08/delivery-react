@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { criarCategoria } from "../../../services/Services.ts";
 import {ToastAlerta} from "../../../utils/ToastAlert.ts";
 
-
 type ModalProps = {
     isOpen: boolean;
     onClose: () => void;
@@ -11,6 +10,7 @@ type ModalProps = {
 const ModalCadastrarCategoria: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     const [categoria, setCategoria] = useState({
         descricao: "",
+        imagem: "",
     });
 
     const [isLoading, setIsLoading] = useState(false);
@@ -20,9 +20,10 @@ const ModalCadastrarCategoria: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     function atualizarCategoria(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) {
-        const { value } = e.target;
+        const {name, value } = e.target;
         setCategoria({
-            descricao: value,
+            ...categoria,
+            [name]: value,
         });
     }
 
@@ -53,9 +54,9 @@ const ModalCadastrarCategoria: React.FC<ModalProps> = ({ isOpen, onClose }) => {
         >
             <div
                 className="bg-white rounded-3xl shadow-2xl
-        p-4 md:p-6 max-w-lg w-full
-        max-h-[90vh]
-        relative border-4 [border-color:#fa7143]"
+                p-4 md:p-6 max-w-lg w-full
+                max-h-[90vh]
+                relative border-4 [border-color:#fa7143]"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
@@ -85,10 +86,30 @@ const ModalCadastrarCategoria: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             value={categoria.descricao}
                             onChange={atualizarCategoria}
                             className="w-full p-3 rounded-2xl border border-gray-400
-              focus:outline-none focus:ring-2 focus:ring-amber-600
-              focus:border-transparent bg-white"
+                            focus:outline-none focus:ring-2 focus:ring-amber-600
+                            focus:border-transparent bg-white"
                             required
                         />
+                        <label className="block mb-2 font-medium text-gray-700">
+                            Foto (URL):
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="https://exemplo.com/imagem.jpg"
+                            value={categoria.imagem || ""}
+                            onChange={(e) => setCategoria({ ...categoria, imagem: e.target.value })}
+                            className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fa7143] focus:outline-none"
+                        />
+
+                        {categoria.imagem && (
+                            <div className="mt-4">
+                                <img
+                                    src={categoria.imagem}
+                                    alt="Preview"
+                                    className="h-32 w-auto object-cover rounded-md border"
+                                />
+                            </div>
+                        )}
                     </div>
 
                     <div className="flex justify-center mt-6">

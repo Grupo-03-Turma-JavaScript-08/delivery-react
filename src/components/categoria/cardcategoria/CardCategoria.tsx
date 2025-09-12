@@ -1,12 +1,8 @@
 import { useState } from "react";
 import ModalAtualizarCategoria from "../../modal/modalcategoria/ModalAtualizarCategoria";
 import ModalDeletarCategoria from "../../modal/modalcategoria/ModalDeletarCategoria";
-import caixa from "../../../assets/img/caixa.png"
-
-type Categoria = {
-    id: number;
-    descricao: string | Categoria;
-};
+import imagemIlustrativa from "../../../assets/img/caixa.png"
+import type {Categoria} from "../../../models/Categoria.ts";
 
 type Props = {
     categorias: Categoria[];
@@ -29,26 +25,27 @@ function CardCategoria({ categorias, recarregar }: Props) {
             </h2>
 
             <div className="flex justify-center gap-6 flex-wrap">
-                {categorias.map((cat) => (
+                {categorias.map((categoria) => (
                     <div
-                        key={cat.id}
+                        key={categoria.id}
                         className="flex flex-col items-center bg-white p-4 w-50 rounded-xl shadow-sm cursor-pointer hover:scale-105 transition-transform"
                     >
                         <img
-                            src={caixa}
-                            className="w-20 h-20 flex items-center justify-center rounded-full shadow-md"
+                            src={categoria.imagem || imagemIlustrativa}
+                            alt={categoria.descricao}
+                            className="w-full h-full object-cover"
                             style={{ background: "#FFDB64" }}
                             title="Mó trampo fazer com imagens dinâmicas"
                         />
 
                         <span className="mt-2 text-sm font-medium text-gray-800">
-              {cat.descricao}
+              {categoria.descricao}
             </span>
 
                         <div className="flex gap-2 mt-3">
                             <button
                                 onClick={() => {
-                                    setCategoriaSelecionada(cat.id);
+                                    setCategoriaSelecionada(categoria.id);
                                     setAbrirEditar(true);
                                 }}
                                 className="px-3 py-1 rounded-lg bg-yellow-400 text-sm font-semibold hover:bg-yellow-500"
@@ -57,7 +54,7 @@ function CardCategoria({ categorias, recarregar }: Props) {
                             </button>
                             <button
                                 onClick={() => {
-                                    setCategoriaSelecionada(cat.id);
+                                    setCategoriaSelecionada(categoria.id);
                                     setAbrirDeletar(true);
                                 }}
                                 className="flex-1 px-3 py-2 rounded-xl bg-amber-800 text-white font-semibold text-sm hover:bg-amber-900 transition shadow"
