@@ -6,5 +6,5 @@ export interface Produto {
     validade: string;
     saudavel: boolean;
     disponibilidade: boolean;
-    fotoUrl?: string;
+    imagem?: string;
 }

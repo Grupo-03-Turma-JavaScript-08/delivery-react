@@ -18,7 +18,7 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
         validade: "",
         saudavel: false,
         disponibilidade: true,
-        fotoUrl: "",
+        imagem: "",
     });
 
     const [isLoading, setIsLoading] = useState(false);
@@ -50,10 +50,7 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
         try {
             console.log(produto)
 
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            const { fotoUrl, ...produtoSemFoto } = produto;
-
-            await criarProduto(produtoSemFoto); // manda sem o campo fotoUrl
+            await criarProduto(produto);
             ToastAlerta("Produto cadastrado com sucesso!", "sucesso");
             onClose();
         } catch (erro) {
@@ -161,8 +158,15 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                         <input
                             type="text"
                             placeholder="https://exemplo.com/imagem.jpg"
-                            value={produto.fotoUrl || ""}
-                            onChange={(e) => setProduto({ ...produto, fotoUrl: e.target.value })}
+                            value={produto.imagem || ""}
+                            onChange={(e) => setProduto({ ...produto, imagem: e.target.value })}
+                            onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src = imagemGenerica;
+                                atualizarProduto({
+                                    ...produto,
+                                    imagem: imagemGenerica
+                                })
+                            }}
                             className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fa7143] focus:outline-none"
                         />
 
