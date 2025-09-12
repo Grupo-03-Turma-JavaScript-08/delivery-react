@@ -40,11 +40,6 @@ export const buscarCategorias = async (): Promise<Categoria[]> => {
     return resposta.data;
 };
 
-export const buscarCategoriaDescricao = async (descricao: string): Promise<Categoria[]> => {
-    const resposta = await api.get<Categoria[]>(`/categorias/${descricao}`);
-    return resposta.data;
-};
-
 export const buscarCategoriaId = async (id: number): Promise<Categoria> => {
     const resposta = await api.get<Categoria>(`/categorias/${id}`);
     return resposta.data;
