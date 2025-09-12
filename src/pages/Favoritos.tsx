@@ -102,9 +102,6 @@ const Favoritos = () => {
                                         : "R$ 0,00"}
                                 </p>
                                 <div className="flex space-x-3">
-                                    <button className="flex-1 px-3 py-2 rounded-xl bg-[#FFDB64] text-amber-900 font-semibold text-sm hover:bg-amber-500 transition shadow">
-                                        Repetir o pedido
-                                    </button>
                                 </div>
                             </div>
                         </div>
