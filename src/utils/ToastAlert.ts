@@ -1,7 +1,9 @@
-import {toast, type ToastOptions,} from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import { toast, type ToastOptions } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
-export function ToastAlerta(mensagem: string, tipo: "sucesso" | "erro" | "info") {
+type TipoAlerta = "sucesso" | "erro" | "info";
+
+export function ToastAlerta(mensagem: string, tipo: TipoAlerta) {
     const options: ToastOptions = {
         position: "top-right",
         autoClose: 2000,
@@ -10,19 +12,13 @@ export function ToastAlerta(mensagem: string, tipo: "sucesso" | "erro" | "info")
         pauseOnHover: false,
         draggable: false,
         theme: "colored",
-        progress: undefined,
     };
 
-    switch (tipo) {
-        case "sucesso":
-            toast.success(mensagem, options);
-            break;
-        case "erro":
-            toast.error(mensagem, options);
-            break;
-        case "info":
-        default:
-            toast.info(mensagem, options);
-            break;
-    }
+    const toastMap: Record<TipoAlerta, (msg: string, opts?: ToastOptions) => void> = {
+        sucesso: toast.success,
+        erro: toast.error,
+        info: toast.info,
+    };
+
+    toastMap[tipo](mensagem, options);
 }
