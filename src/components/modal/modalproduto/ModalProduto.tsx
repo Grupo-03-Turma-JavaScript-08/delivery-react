@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SyncLoader from "react-spinners/SyncLoader";
 import {ToastAlerta} from "../../../utils/ToastAlert.ts";
 import {criarProduto} from "../../../services/Services.ts";
+import imagemGenerica from "../../../assets/img/produto_generico.png";
 
 type ModalProps = {
     isOpen: boolean;
@@ -66,12 +67,12 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
         >
             <div
                 className="
-        bg-white rounded-3xl shadow-2xl
-        p-4 md:p-6 pl-[25px]
-        max-w-lg w-full
-        relative pointer-events-auto
-        border-2 [border-color:#fa7143]
-      "
+                bg-white rounded-3xl shadow-2xl
+                p-4 md:p-6 pl-[25px]
+                max-w-lg w-full
+                relative pointer-events-auto
+                border-2 [border-color:#fa7143]
+              "
             >
                 <button
                     className="absolute top-3 right-4 text-2xl text-gray-500 hover:text-black"
@@ -112,7 +113,8 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                 value={produto.categoria}
                                 onChange={atualizarProduto}
                                 className="w-full p-3 rounded-2xl border border-gray-400
-                focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent bg-white"
+                                focus:outline-none focus:ring-2 focus:ring-amber-600
+                                focus:border-transparent bg-white"
                                 required
                             />
                         </div>
@@ -155,13 +157,6 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             placeholder="https://exemplo.com/imagem.jpg"
                             value={produto.imagem || ""}
                             onChange={(e) => setProduto({ ...produto, imagem: e.target.value })}
-                            onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).src = imagemGenerica;
-                                atualizarProduto({
-                                    ...produto,
-                                    imagem: imagemGenerica
-                                })
-                            }}
                             className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fa7143] focus:outline-none"
                         />
 
