@@ -18,6 +18,7 @@ const ModalAtualizarProduto: React.FC<ModalProps> = ({ isOpen, onClose, produtoI
         validade: "",
         saudavel: false,
         disponibilidade: true,
+        imagem: "",
     });
 
     const [isLoading, setIsLoading] = useState(false);
@@ -78,8 +79,8 @@ const ModalAtualizarProduto: React.FC<ModalProps> = ({ isOpen, onClose, produtoI
                 </button>
 
                 <h1 className="text-3xl font-bold text-[#fa7143] mb-6 text-center">Editar Produto</h1>
-
-                <form className="space-y-4" onSubmit={salvarAlteracoes}>
+                <div className="max-h-[75vh] overflow-y-auto pr-2">
+                    <form className="space-y-4" onSubmit={salvarAlteracoes}>
 
                     <label className="block text-base font-medium text-gray-800 mb-2">
                         Categoria: {produto.categoria.descricao}
@@ -121,6 +122,26 @@ const ModalAtualizarProduto: React.FC<ModalProps> = ({ isOpen, onClose, produtoI
                         onChange={atualizarEstado}
                         className="w-full p-3 rounded-2xl border border-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
                     />
+                    <label className="block text-base font-medium text-gray-800 mb-2">
+                        Foto (URL):
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="https://exemplo.com/imagem.jpg"
+                        value={produto.imagem || ""}
+                        onChange={(e) => setProduto({ ...produto, imagem: e.target.value })}
+                        className="w-full p-3 rounded-2xl border border-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
+                    />
+
+                    {produto.imagem && (
+                        <div className="mt-4">
+                            <img
+                                src={produto.imagem}
+                                alt="Preview"
+                                className="h-32 w-auto object-cover rounded-md border"
+                            />
+                        </div>
+                    )}
 
                     <label className="flex items-center gap-2">
                         <input
@@ -156,6 +177,7 @@ const ModalAtualizarProduto: React.FC<ModalProps> = ({ isOpen, onClose, produtoI
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );
