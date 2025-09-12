@@ -5,11 +5,13 @@ import Navbar from "./components/navbar/Navbar";
 import ListaCategoria from "./pages/Categorias";
 import ListaProdutos from "./pages/ListaProdutos";
 import ProdutosSaudaveis from "./pages/ProdutosSaudaveis";
-import Favoritos from "./pages/Favoritos"; // importa a página de favoritos
+import Favoritos from "./pages/Favoritos";
+import { ToastContainer } from "react-toastify";
 
 function App() {
     return (
         <>
+            <ToastContainer />
             <BrowserRouter>
                 <Navbar />
                 <div className="min-h-[80vh]">
