@@ -40,7 +40,7 @@ const CardProduto = ({ produtos, recarregar }: Props) => {
                     >
                         <div className="w-full h-44 overflow-hidden">
                             <img
-                                src={produto.fotoUrl || imagemGenerica}
+                                src={produto.imagem || imagemGenerica}
                                 alt={produto.nome}
                                 className="w-full h-full object-cover"
                             />
