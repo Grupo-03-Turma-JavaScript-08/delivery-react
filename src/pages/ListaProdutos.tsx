@@ -27,7 +27,7 @@ function ListaProdutos() {
         <div className="w-full justify-center" style={{ paddingLeft: "85px" }}>
             <CardProduto
                 produtos={produtos}
-                recarregar={carregarProdutos} // ✅ passa função para os modais chamarem
+                recarregar={carregarProdutos}
             />
         </div>
     );

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import CardCategoria from "../components/categoria/cardcategoria/CardCategoria";
-import { buscarCategorias } from "../services/Services.ts"; // ✅ precisa criar no service
+import { buscarCategorias } from "../services/Services.ts";
 import type { Categoria } from "../models/Categoria.ts";
 
 function ListaCategoria() {

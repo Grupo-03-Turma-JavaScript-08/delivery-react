@@ -62,7 +62,6 @@ function Home() {
 
     return (
         <>
-            {/* Modais */}
             <ModalCadastrarProduto
                 isOpen={showModalProduto}
                 onClose={() => {
@@ -80,7 +79,6 @@ function Home() {
 
             <div className="ml-32 p-6">
                 <div className="max-w-4xl mx-auto">
-                    {/* Barra de pesquisa */}
                     <div className="mb-6 w-full">
                         <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
@@ -96,7 +94,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Carrossel */}
                     <div className="rounded-lg overflow-hidden shadow-md">
                         <Carousel
                             autoPlay
@@ -157,8 +154,6 @@ function Home() {
                             </div>
                         </Carousel>
                     </div>
-
-                    {/* Botões */}
                     <div className="flex justify-center gap-4 mt-6">
                         <button
                             onClick={() => setShowModalProduto(true)}
@@ -175,7 +170,6 @@ function Home() {
                     </div>
                 </div>
 
-                {/* ✅ envia filtrados */}
                 <CardCategoria categorias={categoriasFiltradas} recarregar={carregarCategorias} />
                 <CardProduto produtos={produtosFiltrados} recarregar={carregarProdutos} />
             </div>

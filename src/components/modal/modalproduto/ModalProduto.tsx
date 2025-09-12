@@ -22,10 +22,8 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     });
 
     const [isLoading, setIsLoading] = useState(false);
-    if (!isOpen) {
 
-        return null;
-    }
+    if (!isOpen) return null;
 
     function atualizarProduto(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -119,7 +117,6 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             />
                         </div>
 
-                        {/* Preço */}
                         <div className="text-left">
                             <label className="block text-base font-medium text-gray-800 mb-2">
                                 Preço:
@@ -136,7 +133,6 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             />
                         </div>
 
-                        {/* Validade */}
                         <div className="text-left">
                             <label className="block text-base font-medium text-gray-800 mb-2">
                                 Validade:
@@ -147,11 +143,10 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                 value={produto.validade}
                                 onChange={atualizarProduto}
                                 className="w-full p-3 rounded-2xl border border-gray-400
-                focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent bg-white"
+                            focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent bg-white"
                             />
                         </div>
 
-                        {/* Foto URL */}
                         <label className="block mb-2 font-medium text-gray-700">
                             Foto (URL):
                         </label>
@@ -170,18 +165,16 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fa7143] focus:outline-none"
                         />
 
-                        {/* Preview opcional */}
-                        {produto.fotoUrl && (
+                        {produto.imagem && (
                             <div className="mt-4">
                                 <img
-                                    src={produto.fotoUrl}
+                                    src={produto.imagem}
                                     alt="Preview"
                                     className="h-32 w-auto object-cover rounded-md border"
                                 />
                             </div>
                         )}
 
-                        {/* Saudável */}
                         <div className="text-left">
                             <label className="flex items-center cursor-pointer text-base font-medium text-gray-800 gap-3">
                                 Saudável:
@@ -209,7 +202,6 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             </label>
                         </div>
 
-                        {/* Disponibilidade */}
                         <div className="text-left">
                             <label className="flex items-center cursor-pointer text-base font-medium text-gray-800 gap-3">
                                 Disponibilidade:
@@ -237,7 +229,6 @@ const ModalCadastrarProduto: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             </label>
                         </div>
 
-                        {/* Botão */}
                         <div className="flex justify-center mt-6">
                             <button
                                 type="submit"
