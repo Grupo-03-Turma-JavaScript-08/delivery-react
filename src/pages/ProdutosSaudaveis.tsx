@@ -13,7 +13,7 @@ function ProdutosSaudaveis() {
                 lista.map((p) => ({
                     ...p,
                     id: Number(p.id),
-                    preco: Number(p.preco), // garante que é number
+                    preco: Number(p.preco),
                 }))
             );
         } catch (erro) {
