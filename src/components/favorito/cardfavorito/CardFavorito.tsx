@@ -1,37 +1,11 @@
 import {useFavorites} from "../../../hooks/useFavorites.ts";
-// Aqui você pode importar de onde seus produtos vêm
-// No futuro pode vir de uma API, mas por enquanto mantém igual ao CardProduto
-const produtos = [
-    {
-        id: 1,
-        nome: "Salada",
-        descricao: "Salada mista",
-        preco: "R$24,00",
-        imagem: "https://placehold.co/300x200/fff/000?text=Salada",
-        categoria: "normal",
-    },
-    {
-        id: 2,
-        nome: "Hambúrguer",
-        descricao: "Carne bovina",
-        preco: "R$32,00",
-        imagem: "https://placehold.co/300x200/fff/000?text=Hamburguer",
-        categoria: "normal",
-    },
-    {
-        id: 3,
-        nome: "Suco",
-        descricao: "Natural",
-        preco: "R$12,00",
-        imagem: "https://placehold.co/300x200/fff/000?text=Suco",
-        categoria: "saudavel",
-    },
-];
+import type {Produto} from "../../../models/Produto.ts";
+
+const produtos: Produto[] = [];
 
 const Favoritos = () => {
     const { favorites, toggleFavorite, isFavorite } = useFavorites();
 
-    // Filtra só os produtos favoritados
     const produtosFavoritos = produtos.filter((p) => favorites.includes(p.id));
 
     return (
@@ -91,9 +65,9 @@ const Favoritos = () => {
                                             className="w-6 h-6 transition-colors duration-200"
                                         >
                                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-                        2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
-                        14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
-                        6.86-8.55 11.54L12 21.35z" />
+                                            2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
+                                            14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
+                                            6.86-8.55 11.54L12 21.35z" />
                                         </svg>
                                     </button>
                                 </div>
